@@ -1,10 +1,10 @@
-﻿using UnityEngine;
+﻿using GamePackages.Core.Validation;
 using System;
-using GamePackages.Core.Validation;
+using UnityEngine;
 using UnityEngine.Audio;
 
 namespace GamePackages.Audio
-{  
+{
     [CreateAssetMenu(fileName = "SoundsSet", menuName = "GamePackages/Audio/SoundsSet")]
     public class SoundsSet : ScriptableObject
     {
@@ -16,21 +16,18 @@ namespace GamePackages.Audio
 
         public bool isAdded;
 
-        [HideInInspector]
-        public bool isDone;
+        [HideInInspector] public bool isDone;
 
-        [HideInInspector]
-        public bool isBug;
+        [HideInInspector] public bool isBug;
 
-        [TextArea(3, 10)]
-        public string info;
+        [TextArea(3, 10)] public string info;
 #endif
 
         //public float spatialBlend;
         public string soundGroup;
         [SerializeField, IsntNull] AudioMixerGroup audioMixerGroup;
         public bool dontDestroyOnload;
-        
+
         //[SerializeField]
         public AudioClipWrapper[] clips;
 
@@ -38,6 +35,8 @@ namespace GamePackages.Audio
         int lastClipIndex;
 
         public AudioMixerGroup AudioMixerGroup => audioMixerGroup;
+
+        [NonSerialized] public SoundSetPlayer soundSetPlayer;
 
         public AudioClipWrapper NextClip()
         {

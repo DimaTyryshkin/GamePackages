@@ -32,23 +32,12 @@ namespace GamePackages.Audio
         {
             if (audioWrapper)
             {
-                audioSource.LoadDataFromWrapper(audioWrapper);
-
+                audioWrapper.SetDataToAudioSource(audioSource);
                 float volumeResult = audioWrapper.Volume * volume;
- 
-                volumeResult *= AppSounds.Volume * AppSounds.SoundsVolume;
-
+                //volumeResult *= AppSounds.Volume * AppSounds.SoundsVolume
                 audioSource.volume = volumeResult;
-
                 audioSource.Play();
             }
-        }
-
-        public static void LoadDataFromWrapper(this AudioSource audioSource, AudioClipWrapper audioWrapper)
-        {
-            audioSource.clip   = audioWrapper.AudioClip;
-            audioSource.volume = audioWrapper.Volume;
-            audioSource.pitch  = audioWrapper.PitchRandom; 
         }
 
         #endregion

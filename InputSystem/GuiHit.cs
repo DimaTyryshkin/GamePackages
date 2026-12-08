@@ -79,5 +79,33 @@ namespace GamePackages.InputSystem
         {
             objectToReplace.position = GetWorldPoint(rectGui, gameCamera);
         }
+
+        [Button]
+        public void DisableRaycastTargets()
+        {
+            Graphic[] graphics = GetComponentsInChildren<Graphic>(true);
+            int disabledCount = 0;
+
+            foreach (Graphic graphic in graphics)
+            {
+                // Пропускаем, если Raycast Target уже выключен
+                if (!graphic.raycastTarget)
+                    continue;
+
+                // Оставляем включённым, если на этом же объекте висит кнопка, слайдер и т.п.
+                //if (graphic.GetComponent<Selectable>() != null)
+                //   continue;
+
+                graphic.raycastTarget = false;
+                disabledCount++;
+
+#if UNITY_EDITOR
+                // Помечаем объект изменённым, чтобы Unity сохранила изменения в сцене/префабе
+                UnityEditor.EditorUtility.SetDirty(graphic);
+#endif
+            }
+
+            Debug.Log($"Готово! Отключено лишних Raycast Target: {disabledCount}");
+        }
     }
 }

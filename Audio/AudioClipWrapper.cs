@@ -1,6 +1,5 @@
 ﻿using GamePackages.Core;
 using UnityEngine;
-using UnityEngine.Audio;
 
 namespace GamePackages.Audio
 {
@@ -13,18 +12,18 @@ namespace GamePackages.Audio
         [HideInInspector]
         public int useCount;
 #endif
-        
+
         [SerializeField]
         AudioClip audioClip;
 
         [SerializeField]
         [Range(0f, 1f)]
         float volume = 0.5f;
-        
+
         public float startTime = 0f;
 
         public RangeMinMax pitch = new RangeMinMax(1, 1);
- 
+
         public AudioClip AudioClip
         {
             get => audioClip;
@@ -37,6 +36,13 @@ namespace GamePackages.Audio
             set => volume = Mathf.Clamp01(value);
         }
 
-        public float PitchRandom => pitch.Random(); 
+        public void SetDataToAudioSource(AudioSource audioSource)
+        {
+            audioSource.clip = AudioClip;
+            audioSource.volume = Volume;
+            audioSource.pitch = PitchRandom;
+        }
+
+        public float PitchRandom => pitch.Random();
     }
 }
