@@ -48,7 +48,8 @@ namespace GamePackages.Core
                 if (newFps != lastFps)
                 {
                     lastFps = newFps;
-                    fpsText.text = $"FPS: {newFps}";
+                    //fpsText.text = $"FPS: {newFps}";
+                    fpsText.SetText("{0:00}", newFps);
                 }
             }
         }
@@ -73,18 +74,14 @@ namespace GamePackages.Core
         public void TargetFps15()
         {
             Application.targetFrameRate = 15;
-
         }
 
         [Button]
         public void TargetFps60()
         {
             Application.targetFrameRate = 60;
-            Debug.Log("60");
 
         }
-
-
 
         [Button]
         public void TargetFps300()
