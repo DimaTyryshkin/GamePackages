@@ -48,6 +48,35 @@ namespace GamePackages.InputSystem
             }
         }
 
+        public static Vector3 WorldPointToCanvasWorldPoint(Vector3 worldPosition, RectTransform targetRectTransform, Camera gameCamera)
+        {
+            Canvas canvas = targetRectTransform.GetComponentInParent<Canvas>();
+            if (canvas)
+            {
+                Camera cam = null;
+                if (canvas.renderMode == RenderMode.ScreenSpaceCamera)
+                    cam = canvas.worldCamera;
+
+                // 1. Переводим мировую позицию в экранную через игровую камеру
+                Vector2 screenPoint = gameCamera.WorldToScreenPoint(worldPosition);
+
+                // 2. Переводим экранную точку в мировую точку на плоскости Canvas
+                RectTransformUtility.ScreenPointToWorldPointInRectangle(
+                    targetRectTransform,
+                    screenPoint,
+                    cam,
+                    out Vector3 canvasWorldPoint
+                );
+
+                return canvasWorldPoint;
+            }
+            else
+            {
+                return worldPosition;
+            }
+        }
+
+
         bool HitGraphic()
         {
             Vector2 mousePos = Mouse.current.position.ReadValue();
@@ -83,6 +112,7 @@ namespace GamePackages.InputSystem
         [Button]
         public void DisableRaycastTargets()
         {
+#if UNITY_EDITOR
             Graphic[] graphics = GetComponentsInChildren<Graphic>(true);
             int disabledCount = 0;
 
@@ -99,13 +129,12 @@ namespace GamePackages.InputSystem
                 graphic.raycastTarget = false;
                 disabledCount++;
 
-#if UNITY_EDITOR
                 // Помечаем объект изменённым, чтобы Unity сохранила изменения в сцене/префабе
                 UnityEditor.EditorUtility.SetDirty(graphic);
-#endif
             }
 
-            Debug.Log($"Готово! Отключено лишних Raycast Target: {disabledCount}");
+            Debug.Log($"Отключено RaycastTarget: {disabledCount}");
+#endif
         }
     }
 }
